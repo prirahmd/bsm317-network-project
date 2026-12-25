@@ -1,55 +1,55 @@
-# BSM317 — Bilgisayar Ağları (Proyek Kelompok 5 Orang)
+# BSM317 — Bilgisayar Ağları (5 Kişilik Grup Projesi)
 
-**Bartın Üniversitesi** — Fakultas Teknik, Arsitektur, dan Desain (*Bilgisayar Mühendisliği*)  
-**Tahun Akademik:** 2026/2027 Semester Ganjil (*Güz*)  
-**Dosen Pengampu:** Dr. Öğr. Üyesi Murat Uysal
-
----
-
-## 1. Daftar Anggota Tim
-
-Isi lengkap sebelum hari presentasi (dipakai juga untuk e-mail pengumpulan ke dosen).
-
-| No | Peran | Nama Lengkap | NIM (*Öğrenci No*) | Kode MK | Modul Utama | File Tanggung Jawab |
-| :- | :---- | :----------- | :----------------- | :------ | :---------- | :------------------ |
-| 1 | Anggota 1 | *(isi nama)* | *(isi NIM)* | BSM317 | TELNET | `TELNETServer.cs`, `TELNETServer.conf` |
-| 2 | Anggota 2 | *(isi nama)* | *(isi NIM)* | BSM317 | DHCP | `DynamicHost.cs`, `DHCPServer.cs`, `DHCPServer.conf` |
-| 3 | Anggota 3 | *(isi nama)* | *(isi NIM)* | BSM317 | DNS | `DNSServer.cs`, `DNSServer.conf` |
-| 4 | Anggota 4 | *(isi nama)* | *(isi NIM)* | BSM317 | HTTP | `HTTPServer.cs`, `HTTPServer.conf`, `www/` |
-| 5 | Anggota 5 | *(isi nama)* | *(isi NIM)* | BSM317 | Log (UDP) | `LoggerHost.cs`, `LoggerHost.conf`, `LogServer.cs`, `LogServer.conf` |
+**Bartın Üniversitesi** — Mühendislik, Mimarlık ve Tasarım Fakültesi (*Bilgisayar Mühendisliği*)  
+**Akademik Yıl:** 2026/2027 Güz Dönemi  
+**Ders Sorumlusu:** Dr. Öğr. Üyesi Murat Uysal
 
 ---
 
-## 2. Peta IP & Port Standar (`127.0.0.0/8`)
+## 1. Ekip Üyeleri
 
-| Aplikasi | Tipe | IP Default | Port / Protokol | Catatan |
-| :------- | :--- | :--------- | :-------------- | :------ |
-| `TELNETServer` | `StaticHost` | `127.0.0.1` | TCP `23` | Remote CLI + opsi ECHO |
-| `DynamicHost` | `Host` | *(dinamis dari DHCP)* | UDP client | Argumen MAC opsional atau acak |
-| `DHCPServer` | `StaticHost` | `127.0.0.2` | UDP `67` | Pool `127.0.0.100`–`127.0.0.150` (lease `3600s`) |
-| `DNSServer` | `StaticHost` | `127.0.0.3` | UDP/TCP `53` | Record `NS` & `A` dari `DNSServer.conf` |
-| `HTTPServer` | `StaticHost` | `127.0.0.4` | TCP `80` | `GET`, `HEAD`; `200`, `400`, `404`; root `www` |
-| `LogServer` | `StaticHost` | `127.0.0.5` | UDP `5514` | Simpan maks `100` log di memori |
-| `LoggerHost` | `Host` | `127.0.0.9` | UDP client | Kirim log ke `127.0.0.5:5514` |
+Sunum gününden önce eksiksiz doldurulmalıdır.
 
-Perintah dasar wajib semua `Host`: `show ip`, `echo <message>`, `exit`, `quit`.  
-Semua server (`StaticHost`) dapat membaca IP dari file `.conf` atau di-*override* lewat argumen CLI.
+| No | Ad Soyad | Ana Modül | Sorumlu Dosyalar |
+| :- | :------- | :-------- | :--------------- |
+| 1 | *(ad soyad)* | TELNET | `TELNETServer.cs`, `TELNETServer.conf` |
+| 2 | *(ad soyad)* | DHCP | `DynamicHost.cs`, `DHCPServer.cs`, `DHCPServer.conf` |
+| 3 | *(ad soyad)* | DNS | `DNSServer.cs`, `DNSServer.conf` |
+| 4 | *(ad soyad)* | HTTP | `HTTPServer.cs`, `HTTPServer.conf`, `www/` |
+| 5 | *(ad soyad)* | Log (UDP) | `LoggerHost.cs`, `LoggerHost.conf`, `LogServer.cs`, `LogServer.conf` |
 
 ---
 
-## 3. Cara Kompilasi (Wajib C# 5!)
+## 2. Standart IP ve Port Haritası (`127.0.0.0/8`)
 
-Gunakan script bantu `compile.bat` di folder ini:
+| Uygulama | Tür | Varsayılan IP | Port / Protokol | Açıklama |
+| :------- | :-- | :------------ | :-------------- | :------- |
+| `TELNETServer` | `StaticHost` | `127.0.0.1` | TCP `23` | Uzaktan CLI + ECHO seçeneği |
+| `DynamicHost` | `Host` | *(DHCP'den dinamik)* | UDP istemci | İsteğe bağlı veya rastgele MAC argümanı |
+| `DHCPServer` | `StaticHost` | `127.0.0.2` | UDP `67` | Havuz `127.0.0.100`–`127.0.0.150` (kira `3600s`) |
+| `DNSServer` | `StaticHost` | `127.0.0.3` | UDP/TCP `53` | `DNSServer.conf` içinden `NS` ve `A` kayıtları |
+| `HTTPServer` | `StaticHost` | `127.0.0.4` | TCP `80` | `GET`, `HEAD`; `200`, `400`, `404`; kök dizin `www` |
+| `LogServer` | `StaticHost` | `127.0.0.5` | UDP `5514` | Bellekte en fazla `100` log saklar |
+| `LoggerHost` | `Host` | `127.0.0.9` | UDP istemci | `127.0.0.5:5514` adresine log gönderir |
+
+Tüm `Host` uygulamaları için zorunlu temel komutlar: `show ip`, `echo <message>`, `exit`, `quit`.  
+Tüm sunucular (`StaticHost`) IP adresini `.conf` dosyasından okuyabilir veya CLI argümanıyla geçersiz kılabilir (*override*).
+
+---
+
+## 3. Derleme Talimatları (C# 5 Zorunludur!)
+
+Bu klasördeki `compile.bat` yardımcı betiğini kullanın:
 
 ```bat
-:: Kompilasi satu file
+:: Tek bir dosyayı derle
 compile.bat TELNETServer.cs
 
-:: Kompilasi semua file *.cs di folder ini
+:: Bu klasördeki tüm *.cs dosyalarını derle
 compile.bat
 ```
 
-Atau jalankan `csc.exe` langsung:
+Veya `csc.exe` derleyicisini doğrudan çalıştırın:
 
 ```bat
 C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /langversion:5 /nologo TELNETServer.cs
@@ -57,24 +57,24 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /langversion:5 /nologo T
 
 ---
 
-## 4. Setup Lingkungan Windows
+## 4. Windows Ortam Kurulumu
 
-Jalankan **PowerShell / Command Prompt sebagai Administrator** untuk mengaktifkan fitur **Telnet Client** (dipakai menguji `TELNETServer` dan request invalid ke `HTTPServer` port `80`):
+**Telnet İstemcisi** özelliğini etkinleştirmek için **PowerShell / Komut İstemi** penceresini **Yönetici olarak** çalıştırın (`TELNETServer` ve port `80` üzerindeki `HTTPServer` geçersiz istek testleri için kullanılır):
 
 ```bat
 dism /online /Enable-Feature /FeatureName:TelnetClient
 ```
 
-*(Alternatif GUI: buka **Turn Windows features on or off** → centang **Telnet Client** → OK.)*
+*(Grafik arayüz alternatifi: **Windows özelliklerini aç veya kapat** → **Telnet İstemcisi** kutucuğunu işaretleyin → Tamam.)*
 
-Untuk menjalankan server pada port `< 1024` (`23`, `53`, `67`, `80`), buka terminal sebagai **Administrator** dan pastikan tidak ada layanan lain (IIS/Apache/Docker) yang memakai port `80` atau `53`.
+Port `< 1024` (`23`, `53`, `67`, `80`) üzerinde sunucu çalıştırmak için terminali **Yönetici olarak** açın ve `80` veya `53` portunu kullanan başka bir servis (IIS/Apache/Docker) olmadığından emin olun.
 
 ---
 
-## 5. Aturan Wajib Proyek
+## 5. Zorunlu Proje Kuralları
 
-1. **C# 5 murni** — dilarang memakai fitur C# 6+ seperti `$"..."` (*string interpolation*), `?.` (*null-conditional*), `nameof`, *expression-bodied members*, atau deklarasi `out` inline.
-2. **1 file `.cs` tunggal per aplikasi** — tidak boleh dipecah ke beberapa file `.cs`.
-3. **Upload terpisah di GitHub** — **dilarang** mengunggah dalam format `.zip` atau arsip lain.
-4. **Laporan PDF tanpa AI agent** — bantuan AI hanya diizinkan untuk kode aplikasi, **bukan** laporan proyek. Dilarang berbagi materi dengan kelompok lain.
-5. **Pengumpulan Hari H** — kirim e-mail ke dosen saat jam kuliah presentasi berisi link repo GitHub + NIM, nama lengkap, dan kode mata kuliah kelima anggota. Pastikan repository sudah diubah menjadi **Public** sebelum presentasi.
+1. **Saf C# 5** — `$"..."` (*string interpolation*), `?.` (*null-conditional*), `nameof`, *expression-bodied members* veya satır içi `out` bildirimi gibi C# 6+ özellikleri kullanılamaz.
+2. **Uygulama başına tek `.cs` dosyası** — kod birden fazla `.cs` dosyasına bölünmemelidir.
+3. **GitHub'a ayrı dosyalar halinde yükleme** — `.zip` veya başka bir arşiv biçiminde yükleme **yasaktır**.
+4. **Yapay zeka aracı olmadan PDF raporu** — yapay zeka desteği yalnızca uygulama kodu için serbesttir, proje raporu için **yasaktır**. Başka gruplarla içerik paylaşımı kesinlikle yasaktır.
+5. **Teslim Günü** — sunum ders saatinde hocaya GitHub repo bağlantısı + 5 üyenin öğrenci numarası, ad soyad ve ders kodunu içeren bir e-posta gönderin. Sunumdan önce deponun **Public** olduğundan emin olun.

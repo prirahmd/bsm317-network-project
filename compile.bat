@@ -1,28 +1,29 @@
 @echo off
+chcp 65001 >nul
 setlocal enabledelayedexpansion
 
 set "CSC=C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 if not exist "%CSC%" set "CSC=C:\Windows\Microsoft.NET\Framework\v4.0.30319\csc.exe"
 if not exist "%CSC%" (
-    echo [ERROR] Kompiler csc.exe .NET Framework 4.x tidak ditemukan.
+    echo [HATA] .NET Framework 4.x csc.exe derleyicisi bulunamadı.
     exit /b 1
 )
 
-echo Menggunakan kompiler: %CSC%
+echo Kullanılan derleyici: %CSC%
 echo.
 
 if not "%~1"=="" (
     if not exist "%~1" (
-        echo [ERROR] File tidak ditemukan: %~1
+        echo [HATA] Dosya bulunamadı: %~1
         exit /b 1
     )
-    echo [BUILD] %~1 ...
+    echo [DERLENİYOR] %~1 ...
     "%CSC%" /langversion:5 /nologo "%~1"
     if errorlevel 1 (
-        echo [FAIL] %~1
+        echo [BAŞARISIZ] %~1
         exit /b 1
     )
-    echo [PASS] %~1
+    echo [BAŞARILI] %~1
     exit /b 0
 )
 
@@ -31,22 +32,22 @@ set /a FAILED=0
 
 for %%F in (*.cs) do (
     set /a COUNT+=1
-    echo [BUILD] %%F ...
+    echo [DERLENİYOR] %%F ...
     "%CSC%" /langversion:5 /nologo "%%F"
     if errorlevel 1 (
-        echo [FAIL] %%F
+        echo [BAŞARISIZ] %%F
         set /a FAILED+=1
     ) else (
-        echo [PASS] %%F
+        echo [BAŞARILI] %%F
     )
     echo.
 )
 
 if %COUNT%==0 (
-    echo [INFO] Belum ada file *.cs di folder ini.
+    echo [BİLGİ] Bu klasörde henüz *.cs dosyası yok.
     exit /b 0
 )
 
-echo Selesai: %COUNT% file dikompilasi, %FAILED% gagal.
+echo Tamamlandı: %COUNT% dosya derlendi, %FAILED% başarısız.
 if %FAILED% GTR 0 exit /b 1
 exit /b 0
