@@ -12,11 +12,11 @@ Sunum gününden önce eksiksiz doldurulmalıdır.
 
 | No | Ad Soyad | Ana Modül | Sorumlu Dosyalar |
 | :- | :------- | :-------- | :--------------- |
-| 1 | *(ad soyad)* | TELNET | `TELNETServer.cs`, `TELNETServer.conf` |
-| 2 | *(ad soyad)* | DHCP | `DynamicHost.cs`, `DHCPServer.cs`, `DHCPServer.conf` |
-| 3 | *(ad soyad)* | DNS | `DNSServer.cs`, `DNSServer.conf` |
-| 4 | *(ad soyad)* | HTTP | `HTTPServer.cs`, `HTTPServer.conf`, `www/` |
-| 5 | *(ad soyad)* | Log (UDP) | `LoggerHost.cs`, `LoggerHost.conf`, `LogServer.cs`, `LogServer.conf` |
+| 1 | *(henüz seçilmedi)* | TELNET | `TELNETServer.cs`, `TELNETServer.conf` |
+| 2 | *(henüz seçilmedi)* | DHCP | `DynamicHost.cs`, `DHCPServer.cs`, `DHCPServer.conf` |
+| 3 | *(henüz seçilmedi)* | DNS | `DNSServer.cs`, `DNSServer.conf` |
+| 4 | Afif Agung Prirahmada | HTTP | `HTTPServer.cs`, `HTTPServer.conf`, `www/` |
+| 5 | Timur Daulbaev | Log (UDP) | `LoggerHost.cs`, `LoggerHost.conf`, `LogServer.cs`, `LogServer.conf` |
 
 ---
 
