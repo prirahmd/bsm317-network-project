@@ -14,7 +14,7 @@ Sunum gününden önce eksiksiz doldurulmalıdır.
 | :- | :------- | :-------- | :--------------- |
 | 1 | Zaki Akrom Nazih | TELNET | `TELNETServer.cs`, `TELNETServer.conf` |
 | 2 | *(henüz seçilmedi)* | DHCP | `DynamicHost.cs`, `DHCPServer.cs`, `DHCPServer.conf` |
-| 3 | *(henüz seçilmedi)* | DNS | `DNSServer.cs`, `DNSServer.conf` |
+| 3 | Andika Siregar | DNS | `DNSServer.cs`, `DNSServer.conf` |
 | 4 | Afif Agung Prirahmada | HTTP | `HTTPServer.cs`, `HTTPServer.conf`, `www/` |
 | 5 | Timur Daulbaev | Log (UDP) | `LoggerHost.cs`, `LoggerHost.conf`, `LogServer.cs`, `LogServer.conf` |
 
