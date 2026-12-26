@@ -12,7 +12,7 @@ Sunum gününden önce eksiksiz doldurulmalıdır.
 
 | No | Ad Soyad | Ana Modül | Sorumlu Dosyalar |
 | :- | :------- | :-------- | :--------------- |
-| 1 | *(henüz seçilmedi)* | TELNET | `TELNETServer.cs`, `TELNETServer.conf` |
+| 1 | Zaki Akrom Nazih | TELNET | `TELNETServer.cs`, `TELNETServer.conf` |
 | 2 | *(henüz seçilmedi)* | DHCP | `DynamicHost.cs`, `DHCPServer.cs`, `DHCPServer.conf` |
 | 3 | *(henüz seçilmedi)* | DNS | `DNSServer.cs`, `DNSServer.conf` |
 | 4 | Afif Agung Prirahmada | HTTP | `HTTPServer.cs`, `HTTPServer.conf`, `www/` |
